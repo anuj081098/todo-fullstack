@@ -1,40 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/create-next-app).
+# Next.js Full-Stack Item Manager
 
-## Getting Started
+This is a full-stack Next.js 13+ application (App Router, JavaScript) with MongoDB, Mongoose, NextAuth.js authentication, and CRUD for an Item resource.
 
-First, run the development server:
+## Features
+- Full CRUD API for "Item" resource
+- MongoDB database with Mongoose
+- Centralized/persistent MongoDB connection
+- Authentication with NextAuth.js (credentials, JWT)
+- Protected CRUD endpoints
+- User and Item Mongoose models
+- Environment variables in `.env.local`
+- Frontend pages for register, login, and item management
+- Tailwind CSS styling
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Set environment variables in `.env.local`:
+   - `MONGODB_URI` (your MongoDB connection string)
+   - `NEXTAUTH_SECRET` (random string for JWT)
+   - `NEXTAUTH_URL` (e.g., http://localhost:3000)
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Usage
+- Register a user at `/register`
+- Login via NextAuth
+- Manage items at `/items`
 
-You can start editing the page by modifying `app/route.ts`. The page auto-updates as you edit the file.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## API Routes
-
-This directory contains example API routes for the headless API app.
-
-For more details, see [route.js file convention](https://nextjs.org/docs/app/api-reference/file-conventions/route).
+## Folder Structure
+- `/app/api/auth/[...nextauth]/route.js` - NextAuth setup
+- `/app/api/items/route.js` - GET/POST items
+- `/app/api/items/[id]/route.js` - GET/PUT/DELETE item
+- `/lib/dbConnect.js` - MongoDB connection
+- `/lib/models/User.js` - User schema
+- `/lib/models/Item.js` - Item schema
+- `/utils/authOptions.js` - NextAuth options
+- `/middleware.js` - API route protection
